@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Invitación</title>
+
+    <link rel="stylesheet" href="styles/invitation.css" />
+  </head>
+
+  <body>
+    <div class="intro" id="intro">
+      <div class="intro-inner">
+        <div
+          class="envelope"
+          id="openInvite"
+          aria-label="Abrir invitación"
+          role="button"
+          tabindex="0"
+        >
+          <div class="card-preview">
+            <div class="card-preview-content">
+              <p class="card-kicker">Estás invitado</p>
+              <h2 id="previewNames">Viviana<br />& René</h2>
+              <small id="previewGuest">Toca para abrir</small>
+            </div>
+          </div>
+
+          <div class="folder-base"></div>
+          <div class="inside-flap"></div>
+          <div class="folder-left"></div>
+          <div class="folder-right"></div>
+          <div class="flap"></div>
+
+          <div class="seal">
+            <span class="seal-symbol">✦</span>
+          </div>
+
+          <div class="monogram" id="monogram">V & R</div>
+          <div class="tap-icon">↗</div>
+          <p class="hint">Toca para abrir la invitación</p>
+        </div>
+      </div>
+    </div>
+
+    <main class="invitation" id="invitation"></main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="js/config.js"></script>
+    <script src="js/supabaseClient.js"></script>
+    <script src="js/defaultData.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/invitation.js"></script>
+    <audio id="bgMusic" loop preload="auto"></audio>
+  </body>
+</html>

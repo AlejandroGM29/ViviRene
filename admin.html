@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Admin Invitaciones</title>
+
+    <link rel="stylesheet" href="styles/admin.css" />
+  </head>
+
+  <body>
+    <header class="admin-header">
+      <div>
+        <p class="eyebrow">Constructor</p>
+        <h1>Invitaciones</h1>
+      </div>
+
+      <div class="header-actions">
+        <a
+          class="btn ghost"
+          href="invitacion.html?id=juan-perez"
+          target="_blank"
+        >
+          Ver demo
+        </a>
+
+        <button class="btn" id="exportJsonBtn">Exportar JSON</button>
+
+        <label class="btn ghost file-btn">
+          Importar JSON
+          <input
+            type="file"
+            id="importJsonInput"
+            accept="application/json"
+            hidden
+          />
+        </label>
+
+        <button class="btn danger" id="resetBtn">Reset</button>
+      </div>
+    </header>
+
+    <main class="admin-shell">
+      <nav class="admin-tabs" aria-label="Secciones del panel">
+        <button class="tab-btn active" type="button" data-tab="general">
+          <span>01</span>
+          Datos generales
+        </button>
+
+        <button class="tab-btn" type="button" data-tab="sections">
+          <span>02</span>
+          Secciones
+        </button>
+
+        <button class="tab-btn" type="button" data-tab="guests">
+          <span>03</span>
+          Invitados
+        </button>
+      </nav>
+
+      <section class="tab-panel active" id="tab-general">
+        <div class="panel">
+          <div class="panel-header">
+            <p class="panel-kicker">Configuración</p>
+            <h2>Datos generales</h2>
+            <p>
+              Información base de la invitación. Esto afecta el diseño general y
+              los textos principales.
+            </p>
+          </div>
+
+          <div class="grid two">
+            <label>
+              Nombres
+              <input
+                id="coupleNames"
+                type="text"
+                placeholder="Viviana & René"
+              />
+            </label>
+
+            <label>
+              Fecha
+              <input id="eventDate" type="text" placeholder="FECHA PENDIENTE" />
+            </label>
+
+            <label>
+              Lugar principal
+              <input
+                id="mainPlace"
+                type="text"
+                placeholder="Quinta El Nogalar"
+              />
+            </label>
+
+            <label>
+              Música URL
+              <input
+                id="musicUrl"
+                type="text"
+                placeholder="URL de música o archivo subido"
+              />
+            </label>
+
+            <label>
+              Subir canción MP3
+              <input
+                id="musicFile"
+                type="file"
+                accept="audio/mpeg,audio/mp3,audio/wav,audio/ogg"
+              />
+            </label>
+
+            <label class="full">
+              Imagen principal
+              <input
+                id="heroImage"
+                type="text"
+                placeholder="URL de imagen principal"
+              />
+            </label>
+
+            <label class="full">
+              Imagen de historia
+              <input
+                id="storyImage"
+                type="text"
+                placeholder="URL de imagen secundaria"
+              />
+            </label>
+          </div>
+
+          <div class="subsection-title">
+            <h3>Colores</h3>
+            <p>
+              Estos colores se aplican al folder, botones y detalles visuales.
+            </p>
+          </div>
+
+          <div class="grid three color-grid">
+            <label>
+              Verde principal
+              <input id="primaryColor" type="color" />
+            </label>
+
+            <label>
+              Verde oscuro
+              <input id="primaryDark" type="color" />
+            </label>
+
+            <label>
+              Rojo botón
+              <input id="accentColor" type="color" />
+            </label>
+          </div>
+
+          <div class="panel-footer">
+            <button class="btn" id="saveGeneralBtn">
+              Guardar datos generales
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-sections">
+        <div class="panel">
+          <div class="panel-header row">
+            <div>
+              <p class="panel-kicker">Contenido</p>
+              <h2>Secciones</h2>
+              <p>
+                Activa, desactiva o edita los bloques que aparecen dentro de la
+                invitación.
+              </p>
+            </div>
+
+            <button class="btn ghost" id="addSectionBtn">Añadir sección</button>
+          </div>
+
+          <div class="helper-card">
+            <strong>Tip</strong>
+            <p>
+              Cada sección representa una parte de la invitación: portada,
+              historia, ceremonia, recepción, detalles o confirmación.
+            </p>
+          </div>
+
+          <div id="sectionsList" class="section-list"></div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-guests">
+        <div class="panel">
+          <div class="panel-header">
+            <p class="panel-kicker">Lista personalizada</p>
+            <h2>Invitados</h2>
+            <p>
+              Crea links personalizados para cada persona y consulta su estado
+              de confirmación.
+            </p>
+          </div>
+
+          <form id="guestForm" class="guest-form">
+            <div class="grid three">
+              <label>
+                Nombre del invitado
+                <input
+                  id="guestName"
+                  type="text"
+                  placeholder="Juan Pérez"
+                  required
+                />
+              </label>
+
+              <label>
+                Acompañantes permitidos
+                <input id="guestCompanions" type="number" min="0" value="0" />
+              </label>
+
+              <button class="btn form-btn" type="submit">Crear invitado</button>
+            </div>
+          </form>
+
+          <div class="helper-card">
+            <strong>Links</strong>
+            <p>
+              Cada invitado tendrá su propio enlace. Más adelante, con token, el
+              link será más seguro y difícil de adivinar.
+            </p>
+          </div>
+
+          <div id="guestsTable" class="guests-table"></div>
+        </div>
+      </section>
+    </main>
+
+    <template id="sectionTemplate">
+      <article class="section-editor">
+        <div class="section-editor-head">
+          <div>
+            <strong class="section-title-preview"></strong>
+            <small class="section-type-preview"></small>
+          </div>
+
+          <div class="section-actions">
+            <label class="switch-label">
+              Activa
+              <input class="section-enabled" type="checkbox" />
+            </label>
+
+            <button class="icon-btn section-delete" type="button">
+              Eliminar
+            </button>
+          </div>
+        </div>
+
+        <div class="grid two">
+          <label>
+            Tipo
+            <select class="section-type">
+              <option value="hero">Hero</option>
+              <option value="photo_text">Foto + texto</option>
+              <option value="details">Detalles</option>
+              <option value="rsvp">RSVP</option>
+            </select>
+          </label>
+
+          <label>
+            Etiqueta
+            <input class="section-label" type="text" placeholder="Ceremonia" />
+          </label>
+
+          <label>
+            Subtítulo
+            <input
+              class="section-subtitle"
+              type="text"
+              placeholder="Save the Date"
+            />
+          </label>
+
+          <label>
+            Título
+            <input class="section-title" type="text" placeholder="Título" />
+          </label>
+
+          <label class="full">
+            Texto
+            <textarea
+              class="section-text"
+              placeholder="Texto de la sección"
+            ></textarea>
+          </label>
+
+          <label>
+            Hora
+            <input class="section-time" type="text" placeholder="6:00 p.m." />
+          </label>
+
+          <label>
+            Lugar
+            <input
+              class="section-place"
+              type="text"
+              placeholder="Quinta El Nogalar"
+            />
+          </label>
+
+          <label class="full">
+            Dirección
+            <input
+              class="section-address"
+              type="text"
+              placeholder="Dirección"
+            />
+          </label>
+
+          <label class="full">
+            Imagen
+            <input
+              class="section-image"
+              type="text"
+              placeholder="URL de imagen"
+            />
+          </label>
+
+          <label>
+            Texto botón
+            <input
+              class="section-button-text"
+              type="text"
+              placeholder="Ver ubicación"
+            />
+          </label>
+
+          <label>
+            URL botón
+            <input
+              class="section-button-url"
+              type="text"
+              placeholder="https://..."
+            />
+          </label>
+        </div>
+      </article>
+    </template>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="js/config.js"></script>
+    <script src="js/supabaseClient.js"></script>
+    <script src="js/defaultData.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/admin.js"></script>
+  </body>
+</html>
